@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-display: "Playfair Display", Georgia, serif;
+  --font-family-body: "Jost", "Helvetica Neue", sans-serif;
+  --font-family-mono: "Courier New", monospace;
+
+  /* Brand Colors */
+  --color-cream: #f5f2ed;
+  --color-sage: #b8bfaa;
+  --color-sage-light: #d0d5c5;
+  --color-sage-dark: #8a9478;
+  --color-sage-bg: #c8cdb8;
+  --color-rust: #c0513a;
+  --color-rust-dark: #a0402c;
+  --color-charcoal: #2a2a27;
+  --color-charcoal-light: #4a4a44;
+  --color-stone: #8a8880;
+  --color-offwhite: #faf8f4;
+  --color-dark-footer: #1c1c18;
+
+  /* Spacing */
+  --spacing-section: 7rem;
+  --spacing-section-sm: 4rem;
+
+  /* Transitions */
+  --ease-refined: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-family-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--color-sage);
+    color: var(--color-charcoal);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-family-display);
+  }
+
+  .font-body {
+    font-family: var(--font-family-body);
+  }
+
+  .font-mono-custom {
+    font-family: var(--font-family-mono);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.7s var(--ease-refined) both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s var(--ease-refined) both;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
